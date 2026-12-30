@@ -1,0 +1,73 @@
+<div class="dashboardLayout">
+
+    <app-sidebar></app-sidebar>
+
+    <main class="mainContent">
+
+        <div class="pageHeader">
+            <h1>Dashboard</h1>
+            <p>Welcome to your Employee Management System.</p>
+        </div>
+
+        <div class="statsContainer">
+
+            <div class="statCard">
+                <h3>Total Employees</h3>
+                <h2>4</h2>
+            </div>
+
+            <div class="statCard">
+                <h3>Active Employees</h3>
+                <h2>3</h2>
+            </div>
+
+            <div class="statCard">
+                <h3>Inactive Employees</h3>
+                <h2>1</h2>
+            </div>
+
+            <div class="statCard">
+                <h3>Departments</h3>
+                <h2>4</h2>
+            </div>
+
+        </div>
+
+        <div class="employeeSection">
+
+            <h2>Recent Employees</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Employee ID</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Designation</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @for (employee of employees; track employee.id) {
+                        <tr>
+                            <td>{{ employee.id }}</td>
+                            <td>{{ employee.name }}</td>
+                            <td>{{ employee.department }}</td>
+                            <td>{{ employee.designation }}</td>
+                            <td>
+                                <span [class.activeStatus]="employee.status === 'Active'"
+                                      [class.inactiveStatus]="employee.status === 'Inactive'">
+                                    {{ employee.status }}
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+
+    </main>
+
+</div>

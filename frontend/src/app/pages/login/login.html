@@ -1,0 +1,38 @@
+
+<div class="loginContainer">
+    <div class="loginCard">
+
+        <h1>Employee Management System</h1>
+        <h2>Admin Login</h2>
+        <p>Sign in to manage your employees.</p>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+            <label>Email Address</label>
+            <input type="email" placeholder="Enter your email" formControlName="email">
+
+            @if (loginForm.controls.email.touched && loginForm.controls.email.hasError('required')) {
+                <small class="error">Email is required.</small>
+            }
+            @else if (loginForm.controls.email.touched && loginForm.controls.email.hasError('email')) {
+                <small class="error">Enter a valid email address.</small>
+            }
+
+            <label>Password</label>
+            <input type="password" placeholder="Enter your password" formControlName="password">
+
+            @if (loginForm.controls.password.touched && loginForm.controls.password.hasError('required')) {
+                <small class="error">Password is required.</small>
+            }
+            @else if (loginForm.controls.password.touched && loginForm.controls.password.hasError('minlength')) {
+                <small class="error">Password must contain at least 6 characters.</small>
+            }
+
+            <button type="submit">Sign In</button>
+
+        </form>
+
+    </div>
+</div>
+
+

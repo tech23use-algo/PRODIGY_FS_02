@@ -1,0 +1,72 @@
+.formPage {
+    padding: 30px;
+}
+
+.pageHeader {
+    margin-bottom: 25px;
+}
+
+.pageHeader h1 {
+    margin-bottom: 5px;
+}
+
+.pageHeader p {
+    color: #64748b;
+}
+
+form {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.formGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.formGroup label {
+    font-weight: 600;
+    color: #334155;
+}
+
+.formGroup input,
+.formGroup select {
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    outline: none;
+}
+
+.formGroup input:focus,
+.formGroup select:focus {
+    border-color: #2563eb;
+}
+
+.formActions {
+    margin-top: 25px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.formActions button {
+    background: #2563eb;
+    color: white;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+@media (max-width: 650px) {
+    .formGrid {
+        grid-template-columns: 1fr;
+    }
+}

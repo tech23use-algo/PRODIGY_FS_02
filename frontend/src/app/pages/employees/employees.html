@@ -1,0 +1,56 @@
+<div class="employeesPage">
+    <div class="pageHeader">
+        <div>
+            <h1>Employees</h1>
+            <p>Manage all your employees here.</p>
+        </div>
+
+        <a routerLink="/employee-form" class="addButton">
+            + Add Employee
+        </a>
+    </div>
+
+    <div class="searchBox">
+        <input
+            type="text"
+            placeholder="Search employees..."
+            [(ngModel)]="searchText"
+        >
+    </div>
+
+    <div class="tableContainer">
+        <table>
+            <thead>
+                <tr>
+                    <th>Employee ID</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Designation</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @for (employee of filteredEmployees; track employee.employeeId) {
+                    <tr>
+                        <td>{{ employee.employeeId }}</td>
+                        <td>{{ employee.fullName }}</td>
+                        <td>{{ employee.department }}</td>
+                        <td>{{ employee.designation }}</td>
+                        <td>
+                            <span [class.active]="employee.status === 'Active'"
+                                  [class.inactive]="employee.status === 'Inactive'">
+                                {{ employee.status }}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="editButton">Edit</button>
+                            <button class="deleteButton">Delete</button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
