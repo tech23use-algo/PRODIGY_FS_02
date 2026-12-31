@@ -13,6 +13,10 @@ const app = express();
 
 app.use(express.json());
 
+const employeeRoutes = require('./routes/employeeRoutes');
+
+app.use('/api/employees', employeeRoutes);
+
 app.use(cors({
     origin: 'http://localhost:4200',
     credentials: true
