@@ -11,16 +11,16 @@ require('dotenv').config();
 
 const app = express();
 
-app.use(express.json());
-
 const employeeRoutes = require('./routes/employeeRoutes');
-
-app.use('/api/employees', employeeRoutes);
 
 app.use(cors({
     origin: 'http://localhost:4200',
     credentials: true
 }));
+
+app.use(express.json());
+
+app.use('/api/employees', employeeRoutes);
 
 app.get('/', (req, res) => {
     res.send('Employee Management API is running!');

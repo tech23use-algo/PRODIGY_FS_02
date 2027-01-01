@@ -70,3 +70,18 @@ form {
         grid-template-columns: 1fr;
     }
 }
+
+.successMessage {
+    color: #15803d;
+    margin-right: 15px;
+}
+
+.errorMessage {
+    color: #dc2626;
+    margin-right: 15px;
+}
+
+.formActions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

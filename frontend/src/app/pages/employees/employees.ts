@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { EmployeeService, Employee } from '../../services/employee';
 
 @Component({
   selector: 'app-employees',
@@ -8,32 +9,28 @@ import { RouterLink } from '@angular/router';
   templateUrl: './employees.html',
   styleUrl: './employees.css',
 })
-export class Employees {
-  searchText = '';
+export class Employees implements OnInit {
 
-  employees = [
-    {
-      employeeId: 'EMP001',
-      fullName: 'Rahul Sharma',
-      department: 'IT',
-      designation: 'Software Developer',
-      status: 'Active'
-    },
-    {
-      employeeId: 'EMP002',
-      fullName: 'Priya Patel',
-      department: 'HR',
-      designation: 'HR Executive',
-      status: 'Active'
-    },
-    {
-      employeeId: 'EMP003',
-      fullName: 'Amit Verma',
-      department: 'Finance',
-      designation: 'Accountant',
-      status: 'Inactive'
-    }
-  ];
+  searchText = '';
+  employees: Employee[] = [];
+  isLoading = true;
+  errorMessage = '';
+
+  constructor(private employeeService: EmployeeService) {}
+
+  ngOnInit() {
+    this.employeeService.getEmployees().subscribe({
+      next: (response) => {
+        this.employees = response.employees;
+        this.isLoading = false;
+      },
+      error: (error) => {
+        console.error('Error fetching employees:', error);
+        this.errorMessage = 'Unable to load employees.';
+        this.isLoading = false;
+      }
+    });
+  }
 
   get filteredEmployees() {
     return this.employees.filter(employee =>

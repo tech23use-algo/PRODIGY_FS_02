@@ -27,4 +27,11 @@ export class EmployeeService {
     getEmployees(): Observable<{ count: number; employees: Employee[] }> {
         return this.http.get<{ count: number; employees: Employee[] }>(this.apiUrl);
     }
+
+    addEmployee(employee: Omit<Employee, '_id' | 'employeeId'>): Observable<{ message: string; employee: Employee }> {
+        return this.http.post<{ message: string; employee: Employee }>(
+            this.apiUrl,
+            employee
+        );
+    }
 }

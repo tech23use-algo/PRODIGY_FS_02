@@ -61,4 +61,25 @@ const getEmployees = async (req, res) => {
     }
 };
 
-module.exports = { addEmployee, getEmployees };
+const deleteEmployee = async (req, res) => {
+    try {
+        const employee = await Employee.findByIdAndDelete(req.params.id);
+
+        if (!employee) {
+            return res.status(404).json({
+                message: 'Employee not found'
+            });
+        }
+
+        res.status(200).json({
+            message: 'Employee deleted successfully'
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: error.message
+        });
+    }
+};
+
+module.exports = { addEmployee, getEmployees, deleteEmployee };

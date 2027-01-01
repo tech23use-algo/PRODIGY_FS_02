@@ -60,7 +60,19 @@
         </div>
 
         <div class="formActions">
-            <button type="submit">Save Employee</button>
+
+            @if (successMessage) {
+            <p class="successMessage">{{ successMessage }}</p>
+            }
+
+            @if (errorMessage) {
+            <p class="errorMessage">{{ errorMessage }}</p>
+            }
+
+            <button type="submit" [disabled]="isLoading">
+                {{ isLoading ? 'Saving...' : 'Save' }}
+            </button>
+
         </div>
 
     </form>
