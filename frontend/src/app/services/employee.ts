@@ -28,9 +28,31 @@ export class EmployeeService {
         return this.http.get<{ count: number; employees: Employee[] }>(this.apiUrl);
     }
 
+    getEmployeeById(id: string): Observable<{ employee: Employee }> {
+        return this.http.get<{ employee: Employee }>(
+            `${this.apiUrl}/${id}`
+        );
+    }
+
     addEmployee(employee: Omit<Employee, '_id' | 'employeeId'>): Observable<{ message: string; employee: Employee }> {
         return this.http.post<{ message: string; employee: Employee }>(
             this.apiUrl,
+            employee
+        );
+    }
+
+    deleteEmployee(id: string): Observable<{ message: string }> {
+        return this.http.delete<{ message: string }>(
+            `${this.apiUrl}/${id}`
+        );
+    }
+
+    updateEmployee(
+        id: string,
+        employee: Partial<Omit<Employee, '_id' | 'employeeId'>>
+    ): Observable<{ message: string; employee: Employee }> {
+        return this.http.put<{ message: string; employee: Employee }>(
+            `${this.apiUrl}/${id}`,
             employee
         );
     }

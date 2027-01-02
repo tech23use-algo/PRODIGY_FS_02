@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { EmployeeService, Employee } from '../../services/employee';
@@ -16,13 +16,14 @@ export class Employees implements OnInit {
   isLoading = true;
   errorMessage = '';
 
-  constructor(private employeeService: EmployeeService) {}
+  constructor(private employeeService: EmployeeService, private cdr: ChangeDetectorRef) {}
 
   ngOnInit() {
     this.employeeService.getEmployees().subscribe({
       next: (response) => {
         this.employees = response.employees;
         this.isLoading = false;
+        this.cdr.markForCheck();
       },
       error: (error) => {
         console.error('Error fetching employees:', error);
@@ -39,4 +40,21 @@ export class Employees implements OnInit {
       employee.department.toLowerCase().includes(this.searchText.toLowerCase())
     );
   }
+
+  deleteEmployee(id: string) {
+  if (confirm('Are you sure you want to delete this employee?')) {
+    this.employeeService.deleteEmployee(id).subscribe({
+      next: () => {
+        this.employees = this.employees.filter(
+          employee => employee._id !== id
+        );
+        this.cdr.markForCheck();
+      },
+      error: (error) => {
+        console.error('Error deleting employee:', error);
+        this.errorMessage = 'Unable to delete employee.';
+      }
+    });
+  }
+}
 }

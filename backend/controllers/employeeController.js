@@ -61,6 +61,27 @@ const getEmployees = async (req, res) => {
     }
 };
 
+const getEmployeeById = async (req, res) => {
+    try {
+        const employee = await Employee.findById(req.params.id);
+
+        if (!employee) {
+            return res.status(404).json({
+                message: 'Employee not found'
+            });
+        }
+
+        res.status(200).json({
+            employee
+        });
+
+    } catch (error) {
+        res.status(400).json({
+            message: error.message
+        });
+    }
+};
+
 const deleteEmployee = async (req, res) => {
     try {
         const employee = await Employee.findByIdAndDelete(req.params.id);
@@ -82,4 +103,33 @@ const deleteEmployee = async (req, res) => {
     }
 };
 
-module.exports = { addEmployee, getEmployees, deleteEmployee };
+const updateEmployee = async (req, res) => {
+    try {
+        const employee = await Employee.findByIdAndUpdate(
+            req.params.id,
+            req.body,
+            {
+                new: true,
+                runValidators: true
+            }
+        );
+
+        if (!employee) {
+            return res.status(404).json({
+                message: 'Employee not found'
+            });
+        }
+
+        res.status(200).json({
+            message: 'Employee updated successfully',
+            employee
+        });
+
+    } catch (error) {
+        res.status(400).json({
+            message: error.message
+        });
+    }
+};
+
+module.exports = { addEmployee, getEmployees, getEmployeeById, deleteEmployee, updateEmployee };

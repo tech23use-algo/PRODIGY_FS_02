@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { EmployeeService } from '../../services/employee';
 
 @Component({
@@ -9,8 +9,10 @@ import { EmployeeService } from '../../services/employee';
   templateUrl: './employee-form.html',
   styleUrl: './employee-form.css',
 })
-export class EmployeeForm {
+export class EmployeeForm implements OnInit {
 
+  employeeId: string | null = null;
+  
   successMessage = '';
   errorMessage = '';
   isLoading = false;
@@ -28,21 +30,42 @@ export class EmployeeForm {
 
   constructor(
     private employeeService: EmployeeService,
-    private router: Router
+    private router: Router,
+    private route: ActivatedRoute
   ) {}
 
-  onSubmit() {
-    if (this.employeeForm.invalid) {
-      this.employeeForm.markAllAsTouched();
-      return;
-    }
+onSubmit() {
+  if (this.employeeForm.invalid) {
+    this.employeeForm.markAllAsTouched();
+    return;
+  }
 
-    this.isLoading = true;
-    this.successMessage = '';
-    this.errorMessage = '';
+  this.isLoading = true;
+  this.successMessage = '';
+  this.errorMessage = '';
 
-    const employeeData = this.employeeForm.getRawValue();
+  const employeeData = this.employeeForm.getRawValue();
 
+  if (this.employeeId) {
+    this.employeeService.updateEmployee(
+      this.employeeId,
+      employeeData as any
+    ).subscribe({
+      next: (response) => {
+        this.successMessage = response.message;
+        this.isLoading = false;
+
+        setTimeout(() => {
+          this.router.navigate(['/employees']);
+        }, 1000);
+      },
+      error: (error) => {
+        this.errorMessage = error.error?.message || 'Unable to update employee.';
+        this.isLoading = false;
+      }
+    });
+
+  } else {
     this.employeeService.addEmployee(employeeData as any).subscribe({
       next: (response) => {
         this.successMessage = response.message;
@@ -58,4 +81,30 @@ export class EmployeeForm {
       }
     });
   }
+}
+
+  ngOnInit() {
+  this.employeeId = this.route.snapshot.paramMap.get('id');
+
+  if (this.employeeId) {
+    this.employeeService.getEmployeeById(this.employeeId).subscribe({
+      next: (response) => {
+        this.employeeForm.patchValue({
+          fullName: response.employee.fullName,
+          email: response.employee.email,
+          phone: response.employee.phone,
+          department: response.employee.department,
+          designation: response.employee.designation,
+          joiningDate: response.employee.joiningDate.split('T')[0],
+          salary: response.employee.salary.toString(),
+          status: response.employee.status
+        });
+      },
+      error: (error) => {
+        console.error('Error fetching employee:', error);
+        this.errorMessage = 'Unable to load employee details.';
+      }
+    });
+  }
+}
 }

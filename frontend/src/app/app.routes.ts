@@ -9,5 +9,6 @@ export const routes: Routes = [
     { path: 'dashboard', component: Dashboard},
     { path: 'employees', component: Employees},
     { path: 'employee-form', component: EmployeeForm},
-    { path: '', redirectTo: 'login', pathMatch: 'full'}
+    { path: '', redirectTo: 'login', pathMatch: 'full'},
+    { path: 'employee-form/:id', component: EmployeeForm }
 ];
